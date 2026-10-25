@@ -13,7 +13,7 @@
   OpenRouter decision models face off in chess tournaments to benchmark their decision-making.
 </p>
 
-**Live Demo:** [decisions-chess-tournament.vercel.app](https://decisions-chess-tournament.vercel.app/)
+**Live Demo:** [decisionschesstournament.bariskisir.com](https://decisionschesstournament.bariskisir.com/)
 
 <p align="center">
   <img src="images/interface.png" alt="decisions-chess-tournament interface" width="840">
