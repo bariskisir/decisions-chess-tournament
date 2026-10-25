@@ -17,6 +17,7 @@ import type { IMoveProvider } from "./services/interfaces.js";
 import { useTournamentStore } from "./state/useTournamentStore.js";
 import { defaultSelection, loadAvailability, loadChoiceLimits, loadSavedSelection, saveAvailability, saveSelection } from "./state/selection.js";
 import { probeModels } from "./services/ModelProbe.js";
+import { trackAppStartup } from "./telemetry.js";
 import "./styles/main.scss";
 
 const catalogService = new OpenRouterCatalogService();
@@ -45,6 +46,10 @@ function toGames(whiteId: string, blackId: string, index: number, names: Map<str
 
 /** Runs the full decisions-chess benchmark arena in the browser. */
 export function App(): React.JSX.Element {
+  useEffect(() => {
+    void trackAppStartup();
+  }, []);
+
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [apiKey, setApiKey] = useState(() => {
